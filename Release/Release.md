@@ -1,38 +1,30 @@
-# InkRelay 1.0.0
+# InkRelay downloads
 
-InkRelay connects a BOOX stylus to a Windows or Linux desktop over Wi-Fi or USB. This release adds a live pressure meter, a pressure history graph, and an animated desktop interface. The Windows host supports pressure-sensitive Windows Ink input and a separate mouse mode.
+InkRelay turns a stylus-capable Android device into a pen tablet for a Windows or Linux computer. It forwards pen input over local Wi-Fi or USB and shows live position and pressure on the desktop.
 
 ## Windows x64
 
-Open `InkRelay.exe` directly from this folder or copy it anywhere on your PC. The executable contains the app and Java runtime. It unpacks the runtime into the Windows temporary directory while InkRelay runs and removes it after a normal exit.
-
-The Windows build is unsigned. Use Windows 10 version 1809 or later.
+Open `InkRelay.exe` on Windows 10 version 1809 or later. This portable executable includes Java and extracts the runtime to a temporary directory while the app runs. It removes the temporary files after a normal exit. The executable is unsigned.
 
 ## Linux
 
-Extract `InkRelay-1.0.0-Linux.zip` or use the `Linux` directory here. Install a desktop Java runtime version 17 or later and grant your user write access to `/dev/uinput`. Open a terminal inside the extracted directory and run
+Extract `InkRelay-1.0.0-Linux.zip`. Install desktop Java 17 or later and ensure your user has write access to `/dev/uinput`. From the extracted directory, run
 
 ```sh
 sh inkrelay.sh
 ```
 
-The launcher works without an executable bit. You can also run `java -jar InkRelay.jar`. If the device node is missing, check whether the Linux uinput module is loaded. Desktop tablet mapping depends on your compositor.
+You can also run `java -jar InkRelay.jar`. If the device node is missing, check whether the `uinput` kernel module is loaded.
 
-## Connect your BOOX
+## Android
 
-1. Open the existing Virtual Tablet Android client on the BOOX. Press Back for connection settings.
-2. Select the same transport and port on both devices. The default port is `9999`.
-3. For Wi-Fi, enter the host IP from InkRelay and the port in their separate Android fields. The optional desktop **Tablet IP filter** restricts the sender address. Use a trusted network because the UDP protocol has no authentication.
-4. For USB, authorize USB debugging and run the ADB command from **Tablet setup** on the computer. The default is `adb reverse tcp:9999 tcp:9999`.
-5. Choose the target display and tablet orientation, select **Start server**, then save the settings on the BOOX.
+Install the `boox-tablet-debug.apk` client on a stylus-capable device running Android 8.0 or later. The 1.0.1 client suggests an editable Wi-Fi address when you switch from USB and saves up to 10 Wi-Fi addresses for reuse.
 
-## Check pressure
-
-Make a stroke from light to firm. The meter shows the pressure received from the tablet. For variable brush strokes on Windows, choose **Windows Ink**, enable **Variable pen pressure**, and choose a pressure-sensitive brush in your drawing application. **Mouse only** sends standard cursor movement and clicks.
+See the [setup guide and screenshots](../README.md) for connecting over Wi-Fi or USB, mapping a display, and checking pen pressure.
 
 ## Verification and license
 
-The packaged Windows application opened and closed on Windows 11. Local TCP and UDP pressure tests passed. The Linux launcher passed shell syntax checks. Physical tablet input and Linux uinput still need testing on hardware.
+The standalone Windows app opened from a folder containing only the EXE and removed its temporary runtime on exit. The desktop host passed local TCP and UDP pressure tests. The Android address history was tested in an emulator. Linux launcher syntax was checked. Physical pen input and Linux uinput still need hardware testing.
 
-InkRelay source is licensed under GPL-3.0-only. The application license is included in each package. Dependencies and the bundled Windows runtime carry their own license notices.
+InkRelay is licensed under [GPL-3.0-only](../LICENSE). Bundled dependencies and runtimes retain their own license notices.
 
