@@ -1,0 +1,27 @@
+# Local build and release outputs
+**/.gradle/
+**/build/
+**/target/
+**/dependency-reduced-pom.xml
+/dist/
+/.scratch/
+
+# IDE, SDK paths, Android credentials, and machine configuration
+**/.idea/
+**/.vscode/
+*.iml
+**/local.properties
+*.jks
+*.keystore
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+
+# Local release packages
+/Release/Windows/
+/Release/Linux/InkRelay.jar
+/Release/Linux/LICENSE
+/Release/*.zip
+/Release/InkRelay.exe

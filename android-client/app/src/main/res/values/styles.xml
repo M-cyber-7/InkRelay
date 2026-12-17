@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.VirtualTablet" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#FF1A1A2E</item>
+        <item name="android:colorPrimaryDark">#FF16213E</item>
+        <item name="android:colorAccent">#FFE94560</item>
+    </style>
+
+    <style name="Theme.VirtualTablet.Fullscreen" parent="Theme.VirtualTablet">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

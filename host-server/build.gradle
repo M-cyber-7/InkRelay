@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.boox'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'net.java.dev.jna:jna:5.14.0'
+    implementation 'net.java.dev.jna:jna-platform:5.14.0'
+}
+
+application {
+    mainClass = 'com.boox.server.VirtualTabletServer'
+}
+
+// Create a fat JAR with all dependencies bundled
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+}
+
+jar {
+    from('../LICENSE') { into 'META-INF/boox' }
+    manifest {
+        attributes 'Main-Class': 'com.boox.server.VirtualTabletServer'
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+}
+

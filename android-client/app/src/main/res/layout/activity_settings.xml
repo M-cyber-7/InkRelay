@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#FF1A1A2E">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:gravity="center_horizontal"
+        android:background="#FF1A1A2E">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Virtual Tablet Settings"
+            android:textSize="24sp"
+            android:textColor="#FFFFFFFF"
+            android:layout_marginBottom="24dp"
+            android:layout_marginTop="32dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Connection Mode:"
+            android:textColor="#FFCCCCCC"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp" />
+
+        <RadioGroup
+            android:id="@+id/radioGroupMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="24dp">
+
+            <RadioButton
+                android:id="@+id/radioUdp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Wi-Fi (UDP)"
+                android:textColor="#FFFFFFFF"
+                android:checked="true"
+                android:layout_weight="1" />
+
+            <RadioButton
+                android:id="@+id/radioTcp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="USB (TCP via adb)"
+                android:textColor="#FFFFFFFF"
+                android:layout_weight="1" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Host PC IP Address:"
+            android:textColor="#FFCCCCCC"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/editHostIp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Host IP from desktop app"
+            android:inputType="text"
+            android:textColor="#FFFFFFFF"
+            android:textColorHint="#FF888888"
+            android:backgroundTint="#FFE94560"
+            android:padding="16dp"
+            android:textSize="18sp"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnRecentWifiHosts"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:layout_marginBottom="16dp"
+            android:text="Recent Wi-Fi addresses"
+            android:textColor="#FFFFFFFF"
+            android:backgroundTint="#FF47405F"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Port:"
+            android:textColor="#FFCCCCCC"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/editPort"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="9999"
+            android:inputType="number"
+            android:textColor="#FFFFFFFF"
+            android:textColorHint="#FF888888"
+            android:backgroundTint="#FFE94560"
+            android:padding="16dp"
+            android:textSize="18sp"
+            android:layout_marginBottom="24dp" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save &amp; Connect"
+            android:backgroundTint="#FFE94560"
+            android:textColor="#FFFFFFFF"
+            android:textSize="18sp"
+            android:padding="16dp" />
+
+        <TextView
+            android:id="@+id/txtStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Not connected"
+            android:textColor="#FF888888"
+            android:textSize="14sp"
+            android:layout_marginTop="24dp" />
+
+    </LinearLayout>
+
+
+</ScrollView>
